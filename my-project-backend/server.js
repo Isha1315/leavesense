@@ -9,7 +9,30 @@ const app = express();
 
 connectDB();
 
-app.use(cors());
+// Origins that are allowed to call this API.
+// CLIENT_URL can hold one address, or several separated by commas.
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Requests with no origin (Postman, server-to-server) are allowed
+    if (!origin) return callback(null, true);
+
+    // Your deployed frontend
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+
+    // Local development on any port (http://localhost:5173, etc.)
+    if (/^http:\/\/localhost:\d+$/.test(origin)) return callback(null, true);
+
+    // Anything else: no CORS headers, so the browser blocks it
+    return callback(null, false);
+  },
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 
