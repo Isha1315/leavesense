@@ -153,3 +153,19 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 4px;
 }
 
+/* Mobile navbar: let the buttons wrap instead of overflowing the screen */
+@media (max-width: 575.98px) {
+  .nav-actions {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .nav-link-pill {
+    margin-left: 0;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
