@@ -92,71 +92,73 @@ const ManageLeaves = () => {
       ) : leaves.length === 0 ? (
         <p className="text-muted">No leave requests found.</p>
       ) : (
-        <table className="table table-bordered table-hover align-middle">
-          <thead className="table-light">
-            <tr>
-              <th>Employee</th>
-              <th>Type</th>
-              <th>From</th>
-              <th>To</th>
-              <th>Days</th>
-              <th>Reason</th>
-              <th>Priority</th>
-              <th>Status</th>
-              <th>Remark</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leaves.map((leave) => (
-              <tr key={leave._id}>
-                <td>{leave.employeeName}</td>
-                <td>{leave.leaveType}</td>
-                <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
-                <td>{new Date(leave.toDate).toLocaleDateString()}</td>
-                <td>{leave.totalDays}</td>
-                <td style={{ maxWidth: '200px' }}>{leave.reason}</td>
-                <td><PriorityBadge priority={leave.priority} /></td>
-                <td><StatusBadge status={leave.status} /></td>
-                <td>
-                  {leave.status === 'Pending' ? (
-                    <input
-                      type="text"
-                      className="form-control form-control-sm"
-                      placeholder="Optional remark"
-                      value={remarkInputs[leave._id] || ''}
-                      onChange={(e) => handleRemarkChange(leave._id, e.target.value)}
-                    />
-                  ) : (
-                    leave.adminRemark || '-'
-                  )}
-                </td>
-                <td>
-                  {leave.status === 'Pending' ? (
-                    <div className="d-flex gap-1">
-                      <button
-                        className="btn btn-success btn-sm"
-                        disabled={actionLoadingId === leave._id}
-                        onClick={() => handleAction(leave._id, 'Approved')}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        className="btn btn-danger btn-sm"
-                        disabled={actionLoadingId === leave._id}
-                        onClick={() => handleAction(leave._id, 'Rejected')}
-                      >
-                        Reject
-                      </button>
-                    </div>
-                  ) : (
-                    <span className="text-muted">Done</span>
-                  )}
-                </td>
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover align-middle">
+            <thead className="table-light">
+              <tr>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Remark</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {leaves.map((leave) => (
+                <tr key={leave._id}>
+                  <td>{leave.employeeName}</td>
+                  <td>{leave.leaveType}</td>
+                  <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
+                  <td>{new Date(leave.toDate).toLocaleDateString()}</td>
+                  <td>{leave.totalDays}</td>
+                  <td style={{ maxWidth: '200px' }}>{leave.reason}</td>
+                  <td><PriorityBadge priority={leave.priority} /></td>
+                  <td><StatusBadge status={leave.status} /></td>
+                  <td>
+                    {leave.status === 'Pending' ? (
+                      <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Optional remark"
+                        value={remarkInputs[leave._id] || ''}
+                        onChange={(e) => handleRemarkChange(leave._id, e.target.value)}
+                      />
+                    ) : (
+                      leave.adminRemark || '-'
+                    )}
+                  </td>
+                  <td>
+                    {leave.status === 'Pending' ? (
+                      <div className="d-flex gap-1">
+                        <button
+                          className="btn btn-success btn-sm"
+                          disabled={actionLoadingId === leave._id}
+                          onClick={() => handleAction(leave._id, 'Approved')}
+                        >
+                          Approve
+                        </button>
+                        <button
+                          className="btn btn-danger btn-sm"
+                          disabled={actionLoadingId === leave._id}
+                          onClick={() => handleAction(leave._id, 'Rejected')}
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-muted">Done</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

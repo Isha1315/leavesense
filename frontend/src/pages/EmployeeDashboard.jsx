@@ -74,26 +74,28 @@ const EmployeeDashboard = () => {
       {recentLeaves.length === 0 ? (
         <p className="text-muted">No leave requests yet.</p>
       ) : (
-        <table className="table table-bordered table-hover">
-          <thead className="table-light">
-            <tr>
-              <th>Type</th>
-              <th>From</th>
-              <th>To</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {recentLeaves.map((leave) => (
-              <tr key={leave._id}>
-                <td>{leave.leaveType}</td>
-                <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
-                <td>{new Date(leave.toDate).toLocaleDateString()}</td>
-                <td><StatusBadge status={leave.status} /></td>
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover">
+            <thead className="table-light">
+              <tr>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {recentLeaves.map((leave) => (
+                <tr key={leave._id}>
+                  <td>{leave.leaveType}</td>
+                  <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
+                  <td>{new Date(leave.toDate).toLocaleDateString()}</td>
+                  <td><StatusBadge status={leave.status} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

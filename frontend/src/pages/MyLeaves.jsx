@@ -33,32 +33,34 @@ const MyLeaves = () => {
       {leaves.length === 0 ? (
         <p className="text-muted">You haven't applied for any leave yet.</p>
       ) : (
-        <table className="table table-bordered table-hover">
-          <thead className="table-light">
-            <tr>
-              <th>Type</th>
-              <th>From</th>
-              <th>To</th>
-              <th>Days</th>
-              <th>Reason</th>
-              <th>Status</th>
-              <th>Admin Remark</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leaves.map((leave) => (
-              <tr key={leave._id}>
-                <td>{leave.leaveType}</td>
-                <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
-                <td>{new Date(leave.toDate).toLocaleDateString()}</td>
-                <td>{leave.totalDays}</td>
-                <td>{leave.reason}</td>
-                <td><StatusBadge status={leave.status} /></td>
-                <td>{leave.adminRemark || '-'}</td>
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover">
+            <thead className="table-light">
+              <tr>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Admin Remark</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {leaves.map((leave) => (
+                <tr key={leave._id}>
+                  <td>{leave.leaveType}</td>
+                  <td>{new Date(leave.fromDate).toLocaleDateString()}</td>
+                  <td>{new Date(leave.toDate).toLocaleDateString()}</td>
+                  <td>{leave.totalDays}</td>
+                  <td>{leave.reason}</td>
+                  <td><StatusBadge status={leave.status} /></td>
+                  <td>{leave.adminRemark || '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
